@@ -89,4 +89,11 @@ class SoftmaxWithLoss:
         검증: dx의 전체 합은 0에 가까워야 합니다. 왜 그런지 설명할 수 있어야 합니다.
         """
         # TODO: 위 1~3 순서대로 구현하세요.
+        batch_size = self.y_prob.shape[0]
+        num_classes = self.y_prob.shape[1]
+        y_prob = self.y_prob.copy()
+
+        one_hot = np.eye(num_classes)[self.y_true]
+        dx = (y_prob - one_hot) / batch_size
+        return dx
         raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")
