@@ -6,24 +6,24 @@
 
 | 반 | 팀명 | 팀원 | 구현·리뷰 방식 |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| 302 | 3 | 이민호/이정욱/유재성 |  |
 
 ## 1. 전체 학습 흐름
 
 실제 실행한 batch의 shape를 채우세요.
 
 ```text
-x_batch                       (B, 784)
--> Affine 1                   (B, H)
--> ReLU                       (B, H)
--> Affine 2 / logits          (B, 10)
+x_batch                       (128, 784)
+-> Affine 1                   (128, 128)
+-> ReLU                       (128, 128)
+-> Affine 2 / logits          (128, 10)
 -> SoftmaxWithLoss            scalar
 
 loss
--> dlogits                    (B, 10)
--> Affine 2 backward          dW2 / db2 / dx
--> ReLU backward              (B, H)
--> Affine 1 backward          dW1 / db1 / dx
+-> dlogits                    (128, 10)
+-> Affine 2 backward          dW2: (128, 10) / db2: (10,) / dx: (128, 128)
+-> ReLU backward              (128, 128)
+-> Affine 1 backward          dW1: (784, 128) / db1: (128,) / dx: (128, 784)
 -> optimizer update
 ```
 
@@ -72,14 +72,15 @@ loss
 
 | 항목 | 값 |
 | --- | --- |
-| hidden size |  |
-| optimizer / learning rate |  |
-| epochs / batch size |  |
-| 파라미터 수 |  |
-| 첫 epoch loss |  |
-| 마지막 epoch loss |  |
-| 관찰한 정확도 |  |
-| 실행 시간 |  |
+| hidden size | 128 |
+| optimizer / learning rate | SGD / 0.1 |
+| epochs / batch size | 10 / 128 |
+| 파라미터 수 | 101,770 |
+| 첫 epoch loss | 0.4561 |
+| 마지막 epoch loss | 0.0903 |
+| 관찰한 정확도 | 97.05% |
+| 실행 시간 | 47.4 |
+
 
 정확도는 실행 상태를 관찰하기 위한 값이며 제출 통과 기준이 아닙니다. 학습 전후 예측이 어떻게 달라졌는지 한두 문장으로 적으세요.
 
