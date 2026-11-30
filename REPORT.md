@@ -90,9 +90,9 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | optimizer | SGD | SGD | SGD |
 | epochs / batch size | 50 / 128 | 50 / 128 | 50 / 128 |
 | 파라미터 수 | 101,770 | 101,770 | 101,770 |
-| 첫 epoch Training CE | 0.4123 | 0.2849 | 0.1879 |
-| 마지막 epoch Training CE | 0.1834 | 0.0884 | 0.0337 |
-| 마지막 epoch Validation CE | 0.2062 | 0.1174 | 0.0843 |
+| 첫 epoch Training loss | 0.4123 | 0.2849 | 0.1879 |
+| 마지막 epoch Training loss | 0.1834 | 0.0884 | 0.0337 |
+| 마지막 epoch Validation loss | 0.2062 | 0.1174 | 0.0843 |
 | 관찰한 검증 정확도 | 93.90% | 96.70% | **97.38%** |
 | 실행 시간 — 학습·평가 포함 | 2.83초 | 2.83초 | 3.04초 |
 <img width="1411" height="911" alt="image" src="https://github.com/user-attachments/assets/1801d4e8-d8a3-4294-b2c2-bd77df06a684" />
