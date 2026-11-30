@@ -49,20 +49,26 @@ class SoftmaxWithLoss:
 
         검증: 모든 logits가 0이면 확률이 모두 1/10이므로 손실은 ln(10) = 2.3026 이 됩니다.
         """
-        # asix = 행 안에서 클래스 방향, keepdims = 결과를 (B,1)로 유지해서 각 행에 맞춤.
-        overflow = logits - np.max(logits, axis=1, keepdims=True)
+        # TODO: 위 1~4 순서대로 구현하세요.        
+        logits = np.asarray(logits) # logits를 NumPy 배열로 변환
 
-        exp_logits = np.exp(overflow)
-        self.y_prob = exp_logits / np.sum(exp_logits, axis=1, keepdims=True)
+        # 데이터 한 개가 (클래스 개수,)로 들어오면 행 하나로 변환(-1 : 전체 원소 수에 맞춰 )
+        if logits.ndim == 1:
+            logits = logits.reshape(1, -1)
 
-        self.y_true = y_true
-
+        self.y_true = np.asarray(y_true).reshape(-1)
         batch_size = logits.shape[0]
-        crt_probs = self.y_prob[np.arange(batch_size), y_true]
 
-        crt_probs = np.clip(crt_probs, 1e-7, 1.0)
-        return -np.mean(np.log(crt_probs))
+        logits_max = np.max(logits, 1, keepdims=True)
+        exp_a = np.exp(logits - logits_max)
+        sum_exp_a = np.sum(exp_a, axis=1, keepdims=True)
 
+        self.y_prob = exp_a / sum_exp_a
+
+        probs = self.y_prob[np.arange(batch_size), self.y_true]
+
+        loss = -np.mean(np.log(np.clip(probs, 1e-7, 1.0)))        
+        return loss      
 
     def backward(self):
         """

@@ -34,7 +34,7 @@ def iterate_minibatches(x, y, batch_size, shuffle=True, rng=None):
     for start in range(0, len(x), batch_size):
         batch_idx = indices[start:start + batch_size]
         yield x[batch_idx], y[batch_idx]
-
+# yield : 값을 하나 내보내고, 함수 실행을 잠시 멈추는 문법. 다음 값을 요청하면 멈췄던 자리 다음부터 다시 실행
 
 def train(model, criterion, optimizer, x_train, y_train,
           epochs=10, batch_size=128, seed=0, verbose=True):
@@ -57,7 +57,7 @@ def train(model, criterion, optimizer, x_train, y_train,
         loss_history: epoch별 평균 손실 리스트
     """
     # 아래 한 줄은 구현을 시작할 때 삭제하세요.
-    
+
     rng = np.random.default_rng(seed)
     loss_history = []
     start_time = time.time()
