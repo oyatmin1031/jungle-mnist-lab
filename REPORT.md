@@ -74,11 +74,11 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 
 | 검증 | 실행 조건 | 결과 | 무엇을 확인했는가 |
 | --- | --- | --- | --- |
-| 작은 배열 단위 테스트 | 각 함수 |  | 값과 shape |
-| 초기 loss | `ln(10)`과 비교 |  | 출력층 forward |
-| gradient check | 최대 상대 오차 |  | backward 수학적 일치 |
-| 학습 Smoke | 인공 데이터 |  ->  | 네 단계 연결과 parameter 변화 |
-| 전체 테스트 | `pytest tests/ -v` |  | 전체 불변조건 |
+| 작은 배열 단위 테스트 | 각 함수 | day1, 2, 3 테스트 통과 | 값과 shape |
+| 초기 loss | `ln(10)`과 비교 | 초기 loss 2.4359로, ln(10)≈2.3026과 비슷한 수준임을 확인. | 출력층 forward |
+| gradient check | 최대 상대 오차 | 통과=True, 보고된 최대 상대 오차=0.0 | backward 수학적 일치 |
+| 학습 Smoke | 인공 데이터 |  1.650 -> 0.007, all parameters changed: True  | 네 단계 연결과 parameter 변화 |
+| 전체 테스트 | `pytest tests/ -v` | 36 passed     | 전체 불변조건 |
 
 인공 데이터 정확도 검사는 학습 연결을 확인하는 테스트일 뿐 MNIST 성능 목표가 아닙니다.
 
