@@ -68,7 +68,7 @@ def train(model, criterion, optimizer, x_train, y_train,
         for x_batch, y_batch in iterate_minibatches(x_train, y_train, batch_size, rng=rng):
             # TODO 1 (Forward): model에 x_batch를 학습 모드로 통과시켜 logits를 얻으세요.
             #                   힌트: model.forward(..., train=True)
-            logits = model.forward(logits, train=True)
+            logits = model.forward(x_batch, train=True)
 
             # TODO 2 (Loss): criterion으로 logits와 y_batch의 손실을 계산해 loss에 담으세요.
             loss = criterion.forward(logits, y_batch)
