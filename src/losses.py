@@ -67,10 +67,8 @@ class SoftmaxWithLoss:
 
         probs = self.y_prob[np.arange(batch_size), self.y_true]
 
-        loss = -np.sum(np.log(np.clip(probs, 1e-7, 1.0))) / batch_size
-        # loss = -np.mean(np.log(np.clip(probs, 1e-7, 1.0)))
-        return loss
-        raise NotImplementedError("SoftmaxWithLoss.forward를 구현하세요.")
+        loss = -np.mean(np.log(np.clip(probs, 1e-7, 1.0)))        
+        return loss      
 
     def backward(self):
         """
@@ -90,10 +88,9 @@ class SoftmaxWithLoss:
         """
         # TODO: 위 1~3 순서대로 구현하세요.
         batch_size = self.y_prob.shape[0]
-        num_classes = self.y_prob.shape[1]
-        y_prob = self.y_prob.copy()
 
-        one_hot = np.eye(num_classes)[self.y_true]
-        dx = (y_prob - one_hot) / batch_size
+        dx = self.y_prob.copy()
+        dx[np.arange(batch_size), self.y_true] -= 1
+        dx /= batch_size
+
         return dx
-        raise NotImplementedError("SoftmaxWithLoss.backward를 구현하세요.")

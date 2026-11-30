@@ -40,7 +40,7 @@ class Affine:
     def forward(self, x):
         """
         Args:
-            x: (batch_size, input_dim)
+            x: (batch_size, input_dim)go
 
         Returns:
             (batch_size, output_dim)
@@ -79,6 +79,7 @@ class Affine:
         return dx
         raise NotImplementedError("Affine.backward를 구현하세요.")
 
+        return dx
 
 class BatchNorm:
     """
