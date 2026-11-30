@@ -69,10 +69,12 @@ class Affine:
         확인용 규칙:
             dW.shape == W.shape, db.shape == b.shape, dx.shape == x.shape
         """
-        # TODO 1: self.dW를 계산하세요. forward에서 저장한 x와 dout을 사용합니다.
-        # TODO 2: self.db를 계산하세요. bias는 batch의 모든 샘플에 더해졌으므로
+        dx = dout @ self.W.T
+        self.dW = self.x.T @ dout
+        self.db = np.sum(dout, axis=0)
         #         gradient는 batch 방향으로 합쳐야 합니다.
-        # TODO 3: dx를 계산해 반환하세요.
+        return dx 
+    
         raise NotImplementedError("Affine.backward를 구현하세요.")
 
 
