@@ -90,7 +90,7 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | --- | ---: | ---: | ---: |
 | hidden size | 128 | 128 | 128 |
 | optimizer | SGD | SGD | SGD |
-| epochs / batch size | 10 / 128 | 10 / 128 | 10 / 128 |
+| epochs / batch size | 50 / 128 | 50 / 128 | 50 / 128 |
 | 파라미터 수 | 101,770 | 101,770 | 101,770 |
 | 첫 epoch Training CE | 0.4123 | 0.2849 | 0.1879 |
 | 마지막 epoch Training CE | 0.1834 | 0.0884 | 0.0337 |
