@@ -60,8 +60,8 @@ class SoftmaxWithLoss:
         batch_size = logits.shape[0]
         crt_probs = self.y_prob[np.arange(batch_size), y_true]
 
-        crt_probs = np.clip(crt_probs, le-7, 1.0)
-        return -np.mean(np.log(crt_prob))
+        crt_probs = np.clip(crt_probs, 1e-7, 1.0)
+        return -np.mean(np.log(crt_probs))
 
 
     def backward(self):

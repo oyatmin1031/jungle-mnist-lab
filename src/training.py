@@ -57,8 +57,6 @@ def train(model, criterion, optimizer, x_train, y_train,
         loss_history: epoch별 평균 손실 리스트
     """
     # 아래 한 줄은 구현을 시작할 때 삭제하세요.
-    raise NotImplementedError("train()의 TODO 1~4를 구현하세요.")
-
     rng = np.random.default_rng(seed)
     loss_history = []
     start_time = time.time()
