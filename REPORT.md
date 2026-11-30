@@ -82,8 +82,6 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | 학습 Smoke | 인공 데이터 |  1.650 -> 0.007, all parameters changed: True  | 네 단계 연결과 parameter 변화 |
 | 전체 테스트 | `pytest tests/ -v` | 36 passed     | 전체 불변조건 |
 
-인공 데이터 정확도 검사는 학습 연결을 확인하는 테스트일 뿐 MNIST 성능 목표가 아닙니다.
-
 ## 4. MNIST 실행 관찰
 
 | 항목 | lr=0.03 | lr=0.1 | lr=0.3 |
