@@ -6,7 +6,7 @@
 
 | 반 | 팀명 | 팀원 | 구현·리뷰 방식 |
 | --- | --- | --- | --- |
-| 302 | 3 | 이민호/이정욱/유재성 |  |
+| 302 | 3 | 이민호/이정욱/유재성 | 각자 코드 구현 후 test코드를 통한 검증. PR 후 코드 리뷰를 통한 conflict 해결 및 Merge |
 
 ## 1. 전체 학습 흐름
 
@@ -28,6 +28,8 @@ loss
 ```
 
 `Forward -> Loss -> Backward -> Update`가 이 순서여야 하는 이유를 설명하세요.
+
+각 단계가 앞 단계의 계산 결과에 의존하므로 이 순서를 따라야한다. Backward는 Forward에서 저장한 입력, ReLU mask, 예측 확률 등을 재사용하며, Forward 당시의 파라미터를 기준으로 gradient를 계산해야 한다. 따라서 파라미터 갱신은 Backward가 끝난 뒤에 수행한다.
 
 ## 2. 핵심 구현
 
@@ -102,14 +104,17 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 
 | 증상 | 처음 세운 가설 | 확인한 최소 입력 | 실제 원인 | 수정 후 검증 |
 | --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-|  |  |  |  |  |
+| Affine forward에서 오류 발생  | 곱셈 연산이나 가중치 참조가 잘못됐을 것으로 생각 | 테스트의 작은 x, W, b배열 | x*W+b에서 W,b를 객체 속성으로 참조하지 않았고, 행렬곱 대신 원소별 곱셈을 사용 | np.dot(x, self.W) + self.b로 수정한 뒤 Affine forward 테스트 결과 기록 |
+| 학습 smoke 테스트와 Day 3 selfcheck 실패 | 학습 루프에서 잘못된 변수를 전달했을 것이라 생각 | 작은 인공 데이터로 train() 호출 | model.forward(x_batch, train=True) 대신 아직 계산되지 않은 logits를 입력으로 전달 | 입력을 x_batch로 수정한 뒤 학습 테스트와 loss 감소 확인 결과 기록 |
+| 10 epochs, batch size 128이면 업데이트가 1,280번이라고 판단 | epochs와 batch size를 곱하면 업데이트 횟수라고 생각 | 학습 데이터 60,000개, batch size 128 | 배치 크기를 배치 개수로 혼동함 | 60,000 = 128×468+96이므로 epoch당 469회, 총 4,690회로 계산 |
 
 ## 6. 참고와 AI 사용 기록
 
 | 출처 | 질문·참고 내용 | 내가 먼저 시도한 것 | 직접 검증한 방법 |
 | --- | --- | --- | --- |
-| 교재 / 동료 / AI |  |  |  |
+| 교재 | Affine 계층 구현 | 가중치를 지역변수로 접근(self.w가 아닌 w로 접근) | 수정 전 후 Affine forward 테스트 실행 |
+| ChatGPT | SoftmaxWithLoss_forward에서 np.mean을 이용한 배치 평균 loss 계산 | 이미지별 loss를 합산한 뒤 batch_size로 나누는 방식으로 계산 | 두 방식의 결과를 비교하고, 균일 logits에서 loss가 ln(10)인지 확인 |
+| 교재 | Softmax 계산에서 axis=1과 keepdims=True를 사용하는 이유 | np.max와 np.sum에서 axis를 지정하지 않고 계산 | 서로 다른 logits를 가진 2개 이상의 샘플을 입력하고, 수정 후 각 행의 확률 합이 1인지 확인 |
 
 ## 7. 회고
 
