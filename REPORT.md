@@ -114,8 +114,8 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | 출처 | 질문·참고 내용 | 내가 먼저 시도한 것 | 직접 검증한 방법 |
 | --- | --- | --- | --- |
 | 교재 | Affine 계층 구현 | 가중치를 지역변수로 접근(self.w가 아닌 w로 접근) | 수정 전 후 Affine forward 테스트 실행 |
-| ChatGPT | SoftmaxWithLoss_forward에서 np.mean을 이용한 배치 평균 loss 계산 | 이미지별 loss를 합산한 뒤 batch_size로 나누는 방식으로 계산 | 두 방식의 결과를 비교하고, 균일 logits에서 loss가 ln(10)인지 확인 |
 | 교재 | Softmax 계산에서 axis=1과 keepdims=True를 사용하는 이유 | np.max와 np.sum에서 axis를 지정하지 않고 계산 | 서로 다른 logits를 가진 2개 이상의 샘플을 입력하고, 수정 후 각 행의 확률 합이 1인지 확인 |
+| ChatGPT | SoftmaxWithLoss_forward에서 np.mean을 이용한 배치 평균 loss 계산 | 이미지별 loss를 합산한 뒤 batch_size로 나누는 방식으로 계산 | 두 방식의 결과를 비교하고, 균일 logits에서 loss가 ln(10)인지 확인 |
 
 ## 7. 회고
 
