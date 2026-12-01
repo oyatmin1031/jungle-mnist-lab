@@ -77,9 +77,7 @@ class Affine:
         # TODO 3: dx를 계산해 반환하세요.
         dx = np.dot(dout, self.W.T)
         return dx
-        raise NotImplementedError("Affine.backward를 구현하세요.")
-
-        return dx
+        raise NotImplementedError("Affine.backward를 구현하세요.")        
 
 class BatchNorm:
     """
