@@ -24,6 +24,7 @@ loss
 -> Affine 1 backward          dW1: (784, 128) / db1: (128,) / dx: (128, 784)
 -> optimizer update
 ```
+<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/ab2e361d-d5ef-4c70-b8c4-f59100267eba" />
 
 학습 순서 ： `Forward -> Loss -> Backward -> Update` 
 
@@ -93,7 +94,7 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | 마지막 epoch Validation loss | 0.2062 | 0.1174 | 0.0843 |
 | 관찰한 검증 정확도 | 93.90% | 96.70% | **97.38%** |
 | 실행 시간 — 학습·평가 포함 | 2.83초 | 2.83초 | 3.04초 |
-<img width="1411" height="911" alt="image" src="https://github.com/user-attachments/assets/1801d4e8-d8a3-4294-b2c2-bd77df06a684" />
+<img width="1411" height="452" alt="image" src="https://github.com/user-attachments/assets/12a148d9-167b-4152-951c-ad43f5b44eca" />
 
 
 학습률이 기본값 0.1을 기준으로 약 3배 작거나 큰 0.03, 0.3을 비교했다. 각 설정을 50 epoch 동안 학습하면서 초기 loss가 줄어드는 속도와 최종 시험 정확도를 확인했다.
@@ -117,7 +118,7 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 
 ## 7. 회고
 
-이제 코드와 shape으로 설명할 수 있는 개념:
+코드와 shape을 통해 이해한 개념:
 - 여러 입력 데이터를 하나의 행렬로 묶어 연산하더라도 각 데이터의 연산은 독립적으로 이루어지며, 동일한 가중치와 편향을 공유한다는 것을 설명할 수 있다.
 - 브로드캐스팅을 통해 편향을 각 데이터에 적용하는 과정을 설명할 수 있다.
 
