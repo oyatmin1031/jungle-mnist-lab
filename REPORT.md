@@ -24,7 +24,8 @@ loss
 -> Affine 1 backward          dW1: (784, 128) / db1: (128,) / dx: (128, 784)
 -> optimizer update
 ```
-<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/ab2e361d-d5ef-4c70-b8c4-f59100267eba" />
+<img width="2100" height="674" alt="learning_rate_epochs_0_20" src="https://github.com/user-attachments/assets/fffc8d39-a8e0-478e-874a-aa4b3a57ac5f" />
+
 
 학습 순서 ： `Forward -> Loss -> Backward -> Update` 
 
