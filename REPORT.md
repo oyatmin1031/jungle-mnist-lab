@@ -1,6 +1,5 @@
 # REPORT - NumPy 신경망으로 손글씨 숫자 인식
 
-코드를 길게 복사하지 말고, 구현할 때 판단한 내용과 검증 근거를 작성하세요.
 
 ## 0. 팀 정보
 
@@ -10,7 +9,6 @@
 
 ## 1. 전체 학습 흐름
 
-실제 실행한 batch의 shape를 채우세요.
 
 ```text
 x_batch                       (128, 784)
@@ -27,7 +25,7 @@ loss
 -> optimizer update
 ```
 
-`Forward -> Loss -> Backward -> Update`가 이 순서여야 하는 이유를 설명하세요.
+학습 순서 ： `Forward -> Loss -> Backward -> Update` 
 
 각 단계가 앞 단계의 계산 결과에 의존하므로 이 순서를 따라야한다. Backward는 Forward에서 저장한 입력, ReLU mask, 예측 확률 등을 재사용하며, Forward 당시의 파라미터를 기준으로 gradient를 계산해야 한다. 따라서 파라미터 갱신은 Backward가 끝난 뒤에 수행한다.
 
