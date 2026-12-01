@@ -24,7 +24,7 @@ loss
 -> Affine 1 backward          dW1: (784, 128) / db1: (128,) / dx: (128, 784)
 -> optimizer update
 ```
-<img width="2100" height="674" alt="learning_rate_epochs_0_20" src="https://github.com/user-attachments/assets/fffc8d39-a8e0-478e-874a-aa4b3a57ac5f" />
+<img width="1448" height="1086" alt="image" src="https://github.com/user-attachments/assets/ab2e361d-d5ef-4c70-b8c4-f59100267eba" />
 
 
 학습 순서 ： `Forward -> Loss -> Backward -> Update` 
@@ -95,7 +95,7 @@ forward(입력 모델을 넣어 logits를 계산), loss(손실함수로 logits�
 | 마지막 epoch Validation loss | 0.2062 | 0.1174 | 0.0843 |
 | 관찰한 검증 정확도 | 93.90% | 96.70% | **97.38%** |
 | 실행 시간 — 학습·평가 포함 | 2.83초 | 2.83초 | 3.04초 |
-<img width="1411" height="452" alt="image" src="https://github.com/user-attachments/assets/12a148d9-167b-4152-951c-ad43f5b44eca" />
+<img width="2100" height="674" alt="learning_rate_epochs_0_20" src="https://github.com/user-attachments/assets/fffc8d39-a8e0-478e-874a-aa4b3a57ac5f" />
 
 
 학습률이 기본값 0.1을 기준으로 약 3배 작거나 큰 0.03, 0.3을 비교했다. 각 설정을 50 epoch 동안 학습하면서 초기 loss가 줄어드는 속도와 최종 시험 정확도를 확인했다.
